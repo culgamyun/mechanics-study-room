@@ -11,8 +11,16 @@
   const stationIds = cnc ? ['counter','drill1','drill2','tap'] : ['counter','drill1','drill2'];
   const stationColors = {counter:'#85c7ab', drill1:'#7dbfea', drill2:'#a6a9e7', tap:'#dbbc79'};
   const stationOffsets = [0,.76,-.76,-1.52];
-  const drill={face:2.77,home:3.28,depth:.35,radius:.062,fluteLength:.45};
+  const stockRadii={r0:.13,r1:.10}; // D5 stock sized for the front drill and collet.
+  // The automatic demo uses the D2 axial profile (turned zone, neck, cut gap) with a blind bore at the front end,
+  // so the drill face is the D2 pin front after the full feed. The practice keeps its own pin and face.
+  const profilePin=!practice;
+  const drill={face:profilePin?D2Cycle.frontMu+D2Cycle.fed:2.77,home:3.28,depth:.35,radius:.062,fluteLength:.45};
+  // Demo collet: four teaching segments so the axial section cuts the top and bottom jaws through their middle.
+  const jawCount=practice?3:4;
+  const jaw={mouth:3.405,length:.31,open:.04,inner:practice?.130:stockRadii.r0};
   drill.point=drill.radius*.85; // Same point length as MachineShapes.drill().
+  const drillTip=state=>drill.home-state.travel;
   function boreProfile(state){
     const depth=drill.depth*state.bore;
     const cone=Math.min(depth,drill.point);
@@ -50,7 +58,7 @@
     if(stage===4 || stage===5) commonTime=4;
     if(stage===6) commonTime=4+ease((u-.72)/.28);
     if(stage>=7) commonTime=t-2;
-    const common=D2Cycle.at(commonTime);
+    const common=D2Cycle.at(commonTime,stockRadii);
     let index=0, travel=0, bore=0, spindleAngle=0;
     if(stage===4) index=ease(u);
     if(stage===5) {
@@ -75,11 +83,16 @@
   function describeParts(parts) {
     const entries=Object.fromEntries(parts.map(row=>[row[0],row]));
     entries.feed[4]='이송 롤러와 선재 사이의 관계를 단순화했습니다.';
-    entries.tools[4]='두 날의 형상과 배치는 이해를 위한 도식입니다.';
+    entries.tools[4]='두 날의 형상과 배치는 이해를 위한 도식입니다. 주황색 외경 바이트와 보라색 절단 날은 같은 날 평면에서 반지름 방향으로만 움직이고, 선재가 날을 지난 구간만 가늘어집니다.';
+    // Head, guide, feed box and base reuse the D2 geometry drawn from the D2 spare part list.
+    const shared='D5의 헤드·공구대·덮개·헤드 속 레버·가이드 부시·이송 기어 박스는 D2와 같은 모형입니다. ESCO가 D2와 D5를 같은 구성으로 소개하는 점을 근거로 D2 부품표 도면의 형상을 그대로 썼고, D5 부품표로는 확인하지 않았습니다. ';
+    for(const id of ['head','guide','feed'])entries[id][4]=shared+entries[id][4];
     entries.base[4]='본체와 받이는 위치 관계를 보여주는 가상 외형입니다.';
-    entries.product[2]='이 예제에서는 한쪽 끝에 막힌 구멍이 있는 핀이 나옵니다.';
+    entries.product[2]='이 예제에서는 머리(원래 지름)와 깎인 몸통을 가지고, 머리 끝면에 막힌 구멍이 있는 핀이 나옵니다.';
+    entries.counter[3]='콜릿이 정면 공구대와 함께 앞으로 와서 핀의 머리를 잡습니다. 관찰실의 확대 창과 아래 단면에서는 앞쪽 절반을 잘라 조각과 핀 사이 틈을 보여 줍니다.';
+    entries.counter[4]='시연의 콜릿은 4조각 학습 모형입니다. 분할 수와 움직이는 양은 확인되지 않았습니다.';
     if(practice) entries.product[2]='장착한 공구와 수행한 동작에 따라 핀의 끝면과 구멍이 달라집니다.';
-    for(const row of parts) if(row[0]!=='base') row[5]=source;
+    for(const row of parts) if(row[0]!=='base') row[5]=['head','guide','feed'].includes(row[0])?source+' · D2 부품표(공통 구성으로 적용)':source;
     parts.push(['carrier',carrierName,cnc?'드릴과 콜릿을 실은 테이블이 공구를 선택하고 앞뒤로 움직입니다.':'세 자리를 가진 회전 받침입니다. 드릴 또는 콜릿 한 자리를 선재 앞에 맞춥니다.',
       '주황색 절삭 날이 달린 왼쪽 헤드와 오른쪽 정면 장치를 구분하세요.','지지대, 이동량과 자리 간격은 기능을 보여주기 위한 배치입니다.',source]);
     for(const [id,name,description] of [
@@ -113,7 +126,8 @@
     }
     stationIds.forEach((id,i)=>{
       const [y,z]=stationCenter(i), color=stationColors[id];
-      tube('carrier','station_socket_'+id,[4.65,y,z],.58,.33,.22,'#7594a2');
+      const demoDrill=!practice&&id.startsWith('drill');
+      tube('carrier','station_socket_'+id,[4.65,y,z],.58,.33,demoDrill?.245:.22,'#7594a2');
       if(!cnc) {
         const angle=i*stationAngle;
         const armVertices=[];
@@ -125,15 +139,24 @@
       }else box('carrier','saddle_'+id,[4.55,3.72,z],[.58,.48,.35],'#7594a2');
       ring('carrier','socket_lip_'+id,[4.27,y,z],[[0,.246],[0,.33],[.05,.35],[.12,.33],[.12,.246],[0,.246]],colors.metal);
       for(const side of [-1,1])form('carrier','socket_fastener_'+id,[4.25,y+side*.285,z],S.turned([[0,.047],[.035,.047],[.035,.022],[.012,.022],[.012,0]],6),colors.dark,'-x');
-      tube(id,'body_'+id,[4.32,y,z],.99,.245,id==='counter'?.15:.06,color);
-      const demoDrill=!practice&&id.startsWith('drill');
       const fluteLength=demoDrill?drill.fluteLength:.32;
-      tube(id,'chuck_'+id,[3.77+fluteLength-.32,y,z],.27,.205,id==='counter'?.15:.07,color);
+      if(demoDrill){
+        // Annular teaching profiles. The chuck seats the drill shank; both bores stay open in section.
+        ring(id,'body_'+id,[4.05,y,z],[[0,.086],[0,.168],[.075,.168],[.075,.218],[.15,.242],
+          [.63,.242],[.755,.217],[.755,.086],[0,.086]],color);
+        const shankStart=drill.home+fluteLength;
+        ring(id,'chuck_'+id,[shankStart,y,z],[[.07,.084],[.07,.118],[.136,.192],[.245,.192],
+          [.267,.171],[.32,.168],[.32,.083],[.39,.083],[.39,drill.radius],[.115,drill.radius],[.07,.084]],colors.metal);
+        ring(id,'tool_shank_'+id,[shankStart,y,z],[[0,0],[0,drill.radius],[.46,drill.radius],[.46,0]],colors.metal);
+      }else{
+        tube(id,'body_'+id,[4.32,y,z],.99,.245,id==='counter'?.15:.06,color);
+        tube(id,'chuck_'+id,[3.77+fluteLength-.32,y,z],.27,.205,id==='counter'?.15:.07,color);
+      }
       if(id==='counter'){
-        for(let k=0;k<3;k++)form(id,'collet_jaw_'+k,[3.405,y,z],S.jaw(.31,.213,practice ? .130 : .10,k*2*Math.PI/3,1.94),color);
+        for(let k=0;k<jawCount;k++)form(id,'collet_jaw_'+k,[jaw.mouth,y,z],S.jaw(jaw.length,.213,jaw.inner,k*2*Math.PI/jawCount,practice?1.94:1.4),color);
       }else{
         const shankX=id==='tap'?3.65:drill.home+fluteLength+.06;
-        tube(id,'tool_shank_'+id,[shankX,y,z],id==='tap' ? .14 : .12,demoDrill?drill.radius:.075,.001,colors.metal);
+        if(!demoDrill)tube(id,'tool_shank_'+id,[shankX,y,z],id==='tap' ? .14 : .12,.075,.001,colors.metal);
         if(id==='tap'){
           ring(id,'tool_tip_'+id,[3.28,y,z],[[0,0],[.045,.048],[.30,.048],[.30,0]],colors.tool);
           for(let k=0;k<6;k++)ring(id,'tap_ridge_'+k,[3.32+k*.032,y,z],[[0,.047],[.012,.065],[.025,.047]],colors.metal);
@@ -145,8 +168,8 @@
     for(const z of [-.59,.75]) box('product','tray_side',[5.34,3.31,z],[2.08,.28,.08],colors.base);
     box('product','tray_stop',[6.35,3.31,.08],[.08,.28,1.37],colors.base);
     // Closed pin with an inset blind bore. The lip and floor open as the drill advances.
-    const floor=drill.face-drill.depth;
-    const rings=practice?globalThis.EscoFrontStudy.practiceMotion.practiceRings:[[1.32,0],[1.32,.13],[drill.face,.13],[drill.face,drill.radius],[floor+drill.point,drill.radius],[floor,0]];
+    if(!practice)return;
+    const rings=globalThis.EscoFrontStudy.practiceMotion.practiceRings;
     const verts=[],faces=[],n=36;
     for(const [x,r] of rings)for(let i=0;i<n;i++){
       const a=i*2*Math.PI/n;verts.push([x,4+r*Math.cos(a),r*Math.sin(a)]);
@@ -173,7 +196,7 @@
     const [cy,cz]=onStation?stationCenter(stationIds.indexOf(object.id)):[0,0];
     if(state.mount) [x,y,z]=globalThis.EscoFrontStudy.practiceMotion.toolVertex(v,object,state);
     if(object.name.startsWith('collet_jaw_')){
-      const angle=Number(object.name.slice(-1))*Math.PI*2/3;
+      const angle=Number(object.name.slice(-1))*Math.PI*2/jawCount;
       y+=.040*(1-state.grip)*Math.cos(angle);z+=.040*(1-state.grip)*Math.sin(angle);
     }
     if(object.id===(state.spinSlot ?? 'drill1') && object.name.startsWith('flute_')){
@@ -185,8 +208,14 @@
     return [x-state.travel,4+radius+dy*state.cos+z*state.sin,-dy*state.sin+z*state.cos];
   }
 
+  // Bore rows of the demo pin, tagged lip/shoulder/floor. front is the pin's front face in world x.
+  function boreVertex(v,state,front){
+    const hole=boreProfile(state),cone=Math.min(hole.depth,drill.point);
+    const along=v.bore==='lip'?0:v.bore==='shoulder'?hole.depth-cone:hole.depth,r=v.bore==='floor'?0:hole.radius;
+    return [front-along,4+(v[1]-4)*r-state.drop,v[2]*r];
+  }
   globalThis.EscoFrontStudy={
     cnc,practice,variant,carrierName,stationIds,stationColors,stationCenter,radius,modelKey:cnc?'d5-cnc':'d5-flex-speed',
-    describeParts,anchors,buildFront,transform,drill,boreProfile,cycle:{stages,at},height:6.0,focusDepth:4.8,focusCenter:[2.37,4.27,0]
+    describeParts,anchors,buildFront,transform,drill,drillTip,boreProfile,boreVertex,jaw,profilePin,stockRadii,cycle:{stages,at},height:6.0,focusDepth:4.8,focusCenter:[2.37,4.27,0]
   };
 })();

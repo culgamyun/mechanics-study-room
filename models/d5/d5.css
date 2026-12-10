@@ -1,4 +1,6 @@
 .back-links, .variants { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; }
+/* The process studio carries its own variant links. */
+.studio-open header>.variants{display:none}
 .drill-studio-open main>:not(.d5-drill),.drill-studio-open header>:not(nav.back-links){display:none}
 .d5-drill{background:#101b20}
 .d5-drill .d2s-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}

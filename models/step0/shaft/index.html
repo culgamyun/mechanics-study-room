@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>회전 장치 3D 설명</title>
+  <link rel="stylesheet" href="shaft.css">
+  <script type="module" src="shaft.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>모터에서 기어까지</h1>
+      <p>모형을 끌어 돌리고, 부품을 눌러 무엇이 돌고 무엇이 하중을 받치는지 확인하세요.</p>
+    </header>
+    <div class="stage">
+      <div id="view" class="viewport" role="group" tabindex="0" aria-label="3D 시점. 방향키로 회전하고 더하기, 빼기 키로 확대하거나 축소합니다.">
+        <canvas id="model" role="img" aria-label="받침판 위에 모터, 커플링, 회전축, 베어링 두 개, 기어와 축 칼라를 조립한 입체 모형"></canvas>
+      </div>
+      <div class="tools" aria-label="모델 조작" role="group">
+        <button type="button" id="play" aria-pressed="false">회전 재생</button>
+        <button type="button" id="explode" aria-pressed="false">간격 벌리기</button>
+        <button type="button" id="isolate" aria-pressed="false" disabled>부품만 보기</button>
+      </div>
+      <div class="camera" aria-label="시점 조작" role="group">
+        <button type="button" id="reset">기본 시점</button>
+        <button type="button" id="side">옆에서</button>
+        <button type="button" id="top">위에서</button>
+        <button type="button" id="zoom-out" aria-label="축소">−</button>
+        <button type="button" id="zoom-in" aria-label="확대">+</button>
+      </div>
+    </div>
+    <div class="inspect">
+      <div class="parts" role="group" aria-label="부품 선택" id="parts"></div>
+      <div class="detail" id="detail" role="status" aria-atomic="true">
+        <h2 id="part-title">부품을 골라 보세요</h2>
+        <p id="part-detail">모델의 부품을 탭하거나 목록에서 선택하면 역할을 읽을 수 있습니다.</p>
+      </div>
+    </div>
+    <p class="note">개념 학습용 모형입니다. 맞물리는 상대 기어와 실제 체결·끼워맞춤 치수는 생략했습니다.</p>
+    <p id="model-error" hidden>3D를 표시할 수 없습니다. 단원의 그림과 원리 도식에서 같은 부품을 확인할 수 있습니다.</p>
+    <noscript><p>3D 조작에는 JavaScript가 필요합니다. 단원의 그림과 원리 도식에서 부품을 확인할 수 있습니다.</p></noscript>
+  </main>
+</body>
+</html>

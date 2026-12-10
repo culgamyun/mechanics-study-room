@@ -68,3 +68,41 @@ export function cavity(shape) {
   return [...new Set(edges.filter(x=>x>=0))].sort((a,b)=>b-a)
     .map(x=>[pin.start+x,Math.max(at(x,depth,radius),at(x,full,oldRadius))]);
 }
+
+// Automatic cycle for the multi-view studio: the same poses as the practice buttons, chained on one timeline.
+// Teaching timeline only; not machine cycle times or program order of a real DECO or STAR.
+export const stages = [
+  {name:'소재 이송', text:'주축대가 봉재를 잡고 가이드 부시 쪽으로 전진합니다. 봉재는 주축과 함께 돕니다.'},
+  {name:'홈 가공', text:'가이드 부시 바로 앞에서 홈 날이 들어갔다 물러납니다. 돌고 있는 봉재의 둘레에 홈이 남습니다.'},
+  {name:'부주축 파지', text:'반대편 부주축이 다가와 핀 끝을 잡습니다. 두 주축이 같은 속도로 돕니다.'},
+  {name:'절단', text:'두 주축이 핀을 잡은 채 절단 날이 가이드 부시 앞에서 봉재와 핀 사이를 끊습니다.'},
+  {name:'인계', text:'부주축이 잘린 핀을 잡은 채 물러나 배면 가공 위치로 옮깁니다. 잘린 면이 배면 드릴을 마주 봅니다.'},
+  {name:'배면 드릴', text:'부주축이 핀을 돌리며 고정된 배면 드릴 쪽으로 전진합니다. 잘린 면에 막힌 구멍이 생깁니다.'},
+  {name:'배출', text:'부주축이 핀을 놓고 핀은 받이로 떨어집니다. 부주축은 다시 가이드 부시 쪽으로 돌아갑니다.'},
+];
+const demoMount = {groove:'narrow',blade:'blade',drill:'small'};
+const demoShape = {
+  blank:{narrow:0,wide:0,bore:0}, grooved:{narrow:1,wide:0,bore:0}, drilled:{narrow:1,wide:0,bore:1},
+};
+export function cycleAt(time) {
+  const t=Math.max(0,Math.min(stages.length,Number.isFinite(time)?time:0));
+  const stage=Math.min(stages.length-1,Math.floor(t)), u=t===stages.length?1:t-stage;
+  const at=(phase,shape)=>({phase,mount:demoMount,shape:demoShape[shape]});
+  const steps=[
+    [at('empty','blank'),at('ready','blank'),'feed',u],
+    [at('ready','blank'),at('ready','grooved'),'work',u],
+    [at('ready','grooved'),at('held','grooved'),'grip',u],
+    // The practice cut action ends with the transfer; the studio shows them as two stages.
+    [at('held','grooved'),at('transferred','grooved'),'cut',.72*u],
+    [at('held','grooved'),at('transferred','grooved'),'cut',.72+.28*u],
+    [at('transferred','grooved'),at('transferred','drilled'),'back',u],
+    [at('transferred','drilled'),at('done','drilled'),'eject',u],
+  ];
+  const [old,next,kind,p]=steps[stage];
+  const s=pose(old,next,{kind},p);
+  // Spindles keep turning across the stages; the sub spindle runs in sync with the main spindle once it grips.
+  const spin=t*Math.PI*3;
+  return {...s,t,stage,u,spin,rearSpin:t>=2?spin:0,
+    separated:stage>4||stage===3&&s.cut>=1||stage===4,
+    boreDepth:s.shape.bore?(s.shape.drillDepth??rear.stroke-rear.gap):0};
+}

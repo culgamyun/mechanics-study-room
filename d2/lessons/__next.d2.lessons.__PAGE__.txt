@@ -1,0 +1,37 @@
+1:"$Sreact.fragment"
+2:"/mechanics-study-room/_next/static/chunks/3qfy96eoyh-ek.js"
+3:"/mechanics-study-room/_next/static/chunks/1rpu9db4xtojl.js"
+4:"/mechanics-study-room/_next/static/chunks/3zi8xcp98fi1o.js"
+5:"/mechanics-study-room/_next/static/chunks/29zm_4uq1zr5c.js"
+6:I[4121,["$2","$3","$4","$5"],"Shell"]
+7:I[39756,["$2","$3","$4","$5"],"default"]
+8:I[37457,["$2","$3","$4","$5"],"default"]
+9:"/mechanics-study-room/_next/static/chunks/2mwwrx9zvk64q.js"
+a:I[22016,["$2","$3","$4","$5","$9"],""]
+13:"$Sreact.suspense"
+14:I[49877,["$2","$3","$4","$5","$9"],"D2VideoLesson"]
+15:I[97367,["$2","$3","$4","$5"],"OutletBoundary"]
+18:"ViewportBoundary"
+19:I[97367,["$2","$3","$4","$5"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$2","$3","$4","$5"],"$1a"]
+1c:I[27201,["$2","$3","$4","$5"],"IconMark"]
+:HL["/mechanics-study-room/_next/static/chunks/1maz9v64tsxpx.css","style"]
+:HL["/mechanics-study-room/_next/static/chunks/26ojai1r846tf.css","style"]
+c:X
+f:X
+f:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"s0-page","children":[["$","header",null,{"className":"page-heading s0-heading","children":[["$","$La",null,{"className":"text-link","href":"/d2#d2-steps","children":"← D2 학습 가이드"}],["$","h1",null,{"children":"MasterTask 에스코매틱 영상 레슨"}],["$","p",null,{"className":"s0-lead","children":"캠식 Escomatic D2·D4의 구조와 움직임을 영상으로 살펴봅니다."}]]}],["$","$13",null,{"fallback":["$","p",null,{"role":"status","children":"영상 학습 화면 준비 중…"}],"children":["$","$L14",null,{}]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/mechanics-study-room/_next/static/chunks/26ojai1r846tf.css","precedence":"next"}],["$","script","script-0",{"src":"/mechanics-study-room/_next/static/chunks/2mwwrx9zvk64q.js","async":true}]],["$","$L15",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":"$@17","v":null,"s":"$c"}}]]
+10:[["children",{"s":"lessons","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"d2","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mechanics-study-room/_next/static/chunks/1maz9v64tsxpx.css","precedence":"next"}],["$","script","script-0",{"src":"/mechanics-study-room/_next/static/chunks/3qfy96eoyh-ek.js","async":true}],["$","script","script-1",{"src":"/mechanics-study-room/_next/static/chunks/1rpu9db4xtojl.js","async":true}],["$","script","script-2",{"src":"/mechanics-study-room/_next/static/chunks/3zi8xcp98fi1o.js","async":true}],["$","script","script-3",{"src":"/mechanics-study-room/_next/static/chunks/29zm_4uq1zr5c.js","async":true}]],["$","html",null,{"lang":"ko","suppressHydrationWarning":true,"children":["$","body",null,{"children":["$","$L6",null,{"trackSummary":{"written":49,"activeDays":[1,2,4,5,6,7,8,9,11,12,13,14,16,17,19,24,25,33,23,36,41,42,43,46,47,48,49,50,51,52,61,21,22,28,30,31,32,20,40,44,45,59,53,54,55,56,57,58,60]},"children":["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}],"notFound":[["$","div",null,{"className":"empty-state","children":[["$","h1",null,{"children":"이 학습 페이지를 찾을 수 없어요."}],["$","p",null,{"children":"상세 학습 트랙에서 다시 선택해 주세요."}],["$","$La",null,{"className":"button primary","href":"/curriculum","children":"커리큘럼으로"}]]}],[]]}]}]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"MasterTask 에스코매틱 영상 레슨 | 기계·자동화 공부방"}],["$","meta","1",{"name":"description","content":"개발자를 위한 기계·정밀가공·자동화 기초 학습. Step 0 입문서 길잡이, 현장 온보딩 경로, 4개 트랙의 상세 과정과 나만의 복습 노트."}],["$","link","2",{"rel":"icon","href":"/mechanics-study-room/icon.svg?icon.15z1hxbvonv4c.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1c","3",{}]]}]}],null]}],null]}],"p":"$@1d","v":null,"s":"$c"}},"a":"$@1e","u":"$@1f","b":"V032JsX6GoVmDJvSC1rcH"}
+16:null
+c:300
+1f:true
+c:C
+1e:0
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+1d:"$undefined"
+17:"$undefined"

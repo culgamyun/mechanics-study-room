@@ -1,0 +1,29 @@
+#operator-panel[hidden],#operate[hidden],.op-views[hidden],.op-pin[hidden] {display:none}
+#operate {border-color:var(--mint);color:var(--mint)}
+.d2-operating :is(#overview,#process,.stage-nav,.detail-views,.workspace .bore-note,.workspace .lever-note,.selection,.workspace .options,.part-caption,#pick-hint,#play,#front,#top,#reset,.story[aria-labelledby="flow-title"],.partinfo,.cam-lesson) {display:none}
+.d2-operating .secondary {grid-template-columns:minmax(0,1fr)}
+.d2-operating .cut-scroll {max-width:850px}
+.d2-operating .stage {overflow:hidden}
+.op-views,.op-controls {display:flex;flex-wrap:wrap;gap:6px}
+.op-views {padding:7px 12px;border-top:1px solid var(--line)}
+.op-views button {font-size:.86rem}
+.op-reading,.d2-operating .camera-head .key {display:none}
+.d2-operating .op-reading {display:flex;align-items:baseline;gap:.55rem;font-size:.92rem}
+.op-reading output {font-size:1.45rem;color:var(--mint);font-variant-numeric:tabular-nums}
+#op-help,#op-feedback {font-size:.94rem;line-height:1.55}
+#op-feedback {color:var(--mint);min-height:2.8em}
+.op-controls button {flex:1 1 46%;font-size:.87rem;padding:.4em .5em}
+.op-controls button:disabled {opacity:.55}
+.op-readings {margin:.65rem 0}
+.op-readings div {display:flex;justify-content:space-between;gap:.6em;padding:.38em 0;border-top:1px solid var(--line);font-size:.88rem}
+.op-readings dd {margin:0;text-align:right}
+.op-pin {pointer-events:none;position:absolute;transform:translate(-50%,calc(-100% - 9px));border-radius:4px;background:#15252bf0;color:#fcf0d6;padding:1px 5px;white-space:nowrap;font:600 12px/1.4 system-ui,sans-serif}
+.op-pin::after {content:"";position:absolute;top:100%;left:50%;height:9px;border-left:1px solid #ffecc2}
+.op-pin.below {transform:translate(-50%,9px)}
+.op-pin.below::after {top:-9px}
+.op-pin {border:1px solid #a8c4b4}
+@media (max-width:550px){.op-views{gap:4px;padding:5px}.op-views button{padding:2px 6px;font-size:12px}.d2-operating .stage canvas{height:clamp(225px,38vh,320px)}}
+.inlet-switch {display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 12px;border-top:1px solid var(--line);font-size:14px}
+.inlet-switch label {display:flex;gap:7px;flex-wrap:wrap;max-width:100%}
+.inlet-switch span {color:var(--muted);font-size:13px}
+.inlet-switch [hidden] {display:none}

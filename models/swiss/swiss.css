@@ -13,3 +13,7 @@
   .key { gap:6px; }
   .inspector { padding:7px; }
 }
+/* Multi-view studio mode: the studio carries its own model links and transport. */
+.studio-open header>h1,.studio-open header>p,.studio-open header>.d2-variants,.studio-open header>.practice-link,.studio-open main>.workstation{display:none}
+.swiss-studio .d2s-note+.d2s-note{color:#9fb7b8;font-size:12px}
+@media(max-width:700px){.d2s-readings[data-count="5"]{grid-template-columns:repeat(2,1fr)}}

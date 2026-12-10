@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+  background: #f0f4f0;
+  color: #162c30;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+main { padding: 14px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 21px; letter-spacing: -0.035em; }
+p { font-size: 13px; line-height: 1.55; }
+header p { color: #435b5b; margin: 4px 0 12px; }
+.stage { background: #132a34; border-radius: 10px; overflow: hidden; }
+.viewport { height: clamp(200px, 42vw, 316px); }
+.viewport:focus-visible { outline: 3px solid #f1c97d; outline-offset: -4px; }
+canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+canvas:active { cursor: grabbing; }
+.tools, .camera, .parts { display: flex; gap: 6px; flex-wrap: wrap; }
+.tools, .camera { padding: 7px 10px; background: #1c3742; }
+.camera { padding-top: 0; padding-bottom: 9px; }
+button {
+  min-height: 36px;
+  border: 1px solid #637f86;
+  border-radius: 6px;
+  background: #234450;
+  color: #f4f9f8;
+  line-height: 1.3;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+button:disabled { opacity: .65; cursor: default; }
+button[aria-pressed="true"] { background: #f5d697; border-color: #f5d697; color: #263124; }
+button:focus-visible { outline: 2px solid #197168; outline-offset: 2px; }
+.stage button:focus-visible { outline-color: #f5d697; }
+.camera button { min-height: 32px; min-width: 32px; }
+.inspect { display: grid; grid-template-columns: minmax(195px, 2fr) minmax(0, 3fr); gap: 10px; margin-top: 10px; }
+.parts { align-content: start; }
+.parts button { background: #fff; border-color: #8ca39d; color: #223f40; }
+.parts button[aria-pressed="true"] { background: #fbebc7; border-color: #98702e; color: #473515; }
+.detail { padding: 9px 12px; background: #fff; border-left: 3px solid #79a096; border-radius: 4px; }
+h2 { font-size: 14px; margin-bottom: 4px; }
+.note { color: #465e5d; margin-top: 10px; font-size: 12px; }
+@media (max-width: 530px) {
+  main { padding: 10px; }
+  .inspect { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 370px) {
+  .viewport { height: 166px; }
+}
+@media (pointer: coarse) {
+  button, .camera button { min-height: 44px; }
+  .camera button { min-width: 44px; }
+}
+
+.motion {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  background: #1c3742;
+  color: #f4f9f8;
+  border-top: 1px solid #637f86;
+}
+.motion label { font-size: 13px; font-weight: 700; }
+.motion input { width: 100%; min-height: 24px; margin: 0; accent-color: #f5d697; }
+.motion input:focus-visible { outline: 2px solid #f5d697; outline-offset: 1px; }
+.motion span { min-height: 2.8em; font-size: 12px; line-height: 1.4; }
+.viewport.studio { height: clamp(215px, 72vw, 390px); }

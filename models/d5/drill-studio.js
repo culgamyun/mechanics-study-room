@@ -23,9 +23,13 @@ function section(svg, study, s) {
   if (!w || !h) return;
   const face=w*.56, axis=h*.5, scale=Math.min(w*.67,360);
   const x=world=>face+(world-drill.face)*scale;
-  const floor=x(hole.floor), shoulder=x(hole.shoulder), lip=hole.radius*scale, outer=s.radius*scale;
-  const wall='M0 '+(axis-outer)+'H'+face+'V'+(axis-lip)+'H'+shoulder+'L'+floor+' '+axis+
-    ' L'+shoulder+' '+(axis+lip)+'H'+face+'V'+(axis+outer)+'H0Z';
+  const floor=x(hole.floor), shoulder=x(hole.shoulder), lip=hole.radius*scale;
+  // The demo pin keeps its original diameter at the head and is turned behind it (same axial profile as the 3D pin).
+  const bar=globalThis.D2Cycle, fed=bar.fed, left=drill.face-face/scale, edge=[];
+  for(let i=0;i<=48;i++){const wx=left+(drill.face-left)*i/48;edge.push([x(wx),(study.profilePin?bar.radius(wx-fed,s):s.radius)*scale]);}
+  const outer=edge.at(-1)[1], f=n=>n.toFixed(1);
+  const wall='M'+edge.map(([px,r])=>f(px)+' '+f(axis-r)).join('L')+'V'+(axis-lip)+'H'+shoulder+'L'+floor+' '+axis+
+    ' L'+shoulder+' '+(axis+lip)+'H'+face+'L'+edge.slice().reverse().map(([px,r])=>f(px)+' '+f(axis+r)).join('L')+'Z';
   const aligned=s.index>.9999, tip=x(drill.home-s.travel);
   const tipBase=tip+drill.point*scale, bitEnd=tip+drill.fluteLength*scale, bitRadius=drill.radius*scale;
   const label=(text,lx,ly,px,py,color)=>'<path d="M'+lx+' '+(ly<axis?ly+5:ly-15)+' L'+px+' '+py+'" stroke="'+color+'" fill="none"/>'+
@@ -74,9 +78,9 @@ export function mountStudio({objects,study,transformed,seek,play}) {
     const mesh=new T.Mesh(surfaceGeometry(part),material);
     mesh.frustumCulled=false;
     // The close camera isolates the selected drill and the pin from idle stations.
-    if(part.name==='illustrative_part'||part.id==='drill1')mesh.layers.enable(1);
+    if(part.name==='illustrative_part'||part.name==='work_pin'||part.id==='drill1')mesh.layers.enable(1);
     scene.add(mesh);
-    if(study.stationIds.includes(part.id)||['carrier','product','tools','head'].includes(part.id))pieces.push({part,mesh});
+    if(study.stationIds.includes(part.id)||['carrier','product','stock','tools','head'].includes(part.id))pieces.push({part,mesh});
   }
   const {drill}=study;
   const pinAxis=axisGuide(scene,0xe2b567,0,.56,.06);
@@ -129,8 +133,8 @@ export function mountStudio({objects,study,transformed,seek,play}) {
     '후퇴 완료':'드릴 끝과 핀 끝면이 떨어졌습니다. 단면에서 구멍의 입구와 가장 깊은 점을 짚어 보세요.'};
   canvas.addEventListener('webglcontextlost',()=>{
     active=false;observer.disconnect();root.hidden=true;document.body.classList.remove('drill-studio-open');
-    document.getElementById('studio-link').textContent='기본 탐색기의 정면 단면으로 계속 보기';
-    document.getElementById('studio-link').href='#cut-title';
+    document.getElementById('drill-link').textContent='기본 탐색기의 정면 단면으로 계속 보기';
+    document.getElementById('drill-link').href='#cut-title';
     seek(5);
   },{once:true});
   return {

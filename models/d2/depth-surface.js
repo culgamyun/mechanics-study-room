@@ -22,7 +22,7 @@ class D2DepthSurface {
     this.pixels.fill(0);
   }
 
-  triangle(a, b, c, color, owner) {
+  triangle(a, b, c, color, owner, finish, na, nb, nc) {
     const scale = this.scale, w = this.canvas.width, h = this.canvas.height;
     const ax = a[0] * scale, ay = a[1] * scale;
     const ux = (b[0]-a[0])*scale, uy = (b[1]-a[1])*scale, uz = b[2]-a[2];
@@ -34,6 +34,10 @@ class D2DepthSurface {
     const top = Math.max(0, Math.floor(ay + Math.min(0,uy,vy)));
     const bottom = Math.min(h-1, Math.ceil(ay + Math.max(0,uy,vy)));
     const du = vy/area, dv = -uy/area;
+    const rgb=finish===true;
+    const sr=rgb?nb[2]-na[2]:0,tr=rgb?nc[2]-na[2]:0;
+    const sx = finish ? nb[0]-na[0] : 0, tx = finish ? nc[0]-na[0] : 0;
+    const sy = finish ? nb[1]-na[1] : 0, ty = finish ? nc[1]-na[1] : 0;
     for (let y = top; y <= bottom; y++) {
       const dy = y+.5-ay, dx = left+.5-ax;
       let u = (dx*vy-dy*vx)/area, v = (ux*dy-uy*dx)/area;
@@ -44,7 +48,11 @@ class D2DepthSurface {
         if (z <= this.depth[i]) continue;
         this.depth[i] = z;
         this.owner[i] = owner;
-        this.pixels[i] = color;
+        if (rgb) {
+          this.pixels[i]=0xff000000 | ((na[2]+u*sr+v*tr)<<16) | ((na[1]+u*sy+v*ty)<<8) | ((na[0]+u*sx+v*tx)|0);
+        } else if (finish) {
+          this.pixels[i]=finish[((na[1]+u*sy+v*ty+.5)|0)*256 + ((na[0]+u*sx+v*tx+.5)|0)];
+        } else this.pixels[i]=color;
       }
     }
   }

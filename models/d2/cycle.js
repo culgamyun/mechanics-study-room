@@ -11,13 +11,24 @@
   ];
   // Display units only. Both tools work in one radial plane; the wire carries every feature along x.
   const geo = Object.freeze({
-    plane: 1.32, r0: .13, r1: .10, halfBlade: .035, head: .335, shank: 1.185, clear: .13,
+    r0: .05, r1: .036, wireSides: 32, inletStart: -6.08, inletEnd: -3.54, guideBore: .065,
+    plane: 1.32, halfBlade: .035, head: .335, shank: 1.185, clear: .13,
     push: 3.2, jawMouth: 2.47, jawLength: .36, jawOpen: .075,
     // Tool outlines in (axial offset from the tool plane, radial offset from the tip).
     turningTool: [[-.17, .45], [.17, .45], [.17, .17], [0, 0], [-.17, .17]],
     partingBlade: [[-.035, .45], [.035, .45], [.035, .012], [.023, 0], [-.023, 0], [-.035, .012]],
   });
-  const { plane, r0, r1, halfBlade, head, shank, clear } = geo;
+  // D2L12 shows the axial sleeve opening/closing the collet. The two mating tapers
+  // share a slope so the sleeve clears the opened jaws and seats when they close.
+  const taper = .65, jawNose = .244, seat = x => jawNose + taper * x;
+  const camCollet = {
+    sleeveSides:72, jawArc:4*Math.PI/9, // Each 10-degree jaw sample meets a sleeve vertex.
+    jawProfile: [[0,geo.r0],[0,seat(0)],[.17,seat(.17)],[.205,.213],[geo.jawLength,.213],[geo.jawLength,geo.r0]],
+    sleeveProfile: [[.035,seat(.035)],[.035,.34],[.055,.375],[.103,.375],[.12,.398],[.19,.398],
+      [.208,.46],[.286,.482],[.303,.466],[.303,seat(.303)],[.035,seat(.035)]],
+    sleeveOffset: grip => -(1-grip)*geo.jawOpen/taper,
+  };
+  const { plane, r0, halfBlade, head, shank, clear } = geo;
   const fed = head + shank;                 // wire travel when turning ends and parting starts
   const cutMu = plane - fed;                // material coordinate (x at zero feed) of the parting plane
   const shoulderMu = plane - head;          // material that sat in the tool plane when turning began
@@ -25,7 +36,7 @@
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   const ramp = (u, a, b) => clamp((u - a) / (b - a), 0, 1);
   const smooth = n => n * n * (3 - 2 * n);
-  function at(time) {
+  function at(time, {r0, r1} = geo) {
     const t = clamp(Number.isFinite(time) ? time : 0, 0, 7);
     const stage = Math.min(6, Math.floor(t));
     const u = t === 7 ? 1 : t - stage;
@@ -56,14 +67,14 @@
     const partingContact = stage === 5 && u >= .15 && u < .8;
     return { t, stage, u, advance, grip, ejection, neck, feed, push, turn, turnTip, partTip,
       tool: stage === 3 ? turnTip : stage === 5 ? partTip : r0 + clear,
-      radius: stage < 3 || !turn ? r0 : turn.r,
+      stockRadius: r0, radius: stage < 3 || !turn ? r0 : turn.r,
       shift, drop: clamp((ejection - .9) / .1, 0, 1) * .65,
       headAngle: t * Math.PI * 2, separated, feedTravel: feed, wireRotation: 0,
       turningContact, partingContact, cutting: turningContact || partingContact };
   }
   // Radius of the bar at material coordinate mu. The turning tool leaves a 45° flank on both sides.
   function radius(mu, s) {
-    let r = r0;
+    let r = s.stockRadius ?? r0;
     if (s.turn) r = Math.min(r, s.turn.r + Math.max(0, s.turn.from - mu, mu - s.turn.to));
     if (Math.abs(mu - cutMu) <= halfBlade + 1e-9) r = Math.min(r, s.neck);
     return r;
@@ -82,5 +93,5 @@
   function place(mu, s, onPin) {
     return mu + (onPin ? Math.min(s.feed, fed) + s.shift : s.feed);
   }
-  globalThis.D2Cycle = Object.freeze({ stages, at, geo, radius, rings, place, cutMu, frontMu, shoulderMu, fed });
+  globalThis.D2Cycle = Object.freeze({ stages, at, geo, camCollet, radius, rings, place, cutMu, frontMu, shoulderMu, fed });
 })();

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D2 레슨 3D 실습</title>
+  <link rel="stylesheet" href="lesson-3d.css">
+</head>
+<body>
+  <main>
+    <header><h1 id="title">D2 레슨 3D 실습</h1><p id="note"></p></header>
+    <div id="stage" aria-label="3D 모형. 드래그하거나 방향 키를 눌러 회전할 수 있습니다." role="group" tabindex="0">
+      <div id="labels" aria-hidden="true"></div>
+      <p id="fallback" hidden>3D 실습을 열 수 없습니다. 레슨의 영상과 관찰 질문을 이용할 수 있습니다.</p>
+    </div>
+    <div id="controls" hidden>
+      <div class="tools"><button type="button" id="play">재생</button><button type="button" id="view">측면 보기</button><button type="button" id="reset">초기 상태</button></div>
+      <div class="tools" id="options" role="group" aria-label="관찰 대상" hidden></div>
+      <label for="motion"><span id="motion-label">진행</span><input id="motion" type="range" min="0" max="100" step="1" value="0"></label>
+      <p id="readout" role="status"></p>
+    </div>
+  </main>
+  <script type="module" src="lesson-3d.js"></script>
+</body>
+</html>

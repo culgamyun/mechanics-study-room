@@ -15,9 +15,8 @@
   function turned(profile,sides=32){
     return loft(profile.map(([x,r])=>Array.from({length:sides},(_,i)=>[x,r*Math.cos(tau*i/sides),r*Math.sin(tau*i/sides)])));
   }
-  function jaw(length,outer,inner,angle,arc){
+  function jaw(length,outer,inner,angle,arc,profile=[[0,inner],[0,outer*.85],[length*.46,outer],[length,outer],[length,inner]]){
     // A closed annular sector with a tapered mouth and open space for the stock.
-    const profile=[[0,inner],[0,outer*.85],[length*.46,outer],[length,outer],[length,inner]];
     const rows=Array.from({length:9},(_,i)=>{
       const a=angle+arc*(i/8-.5);
       return profile.map(([x,r])=>[x,r*Math.cos(a),r*Math.sin(a)]);

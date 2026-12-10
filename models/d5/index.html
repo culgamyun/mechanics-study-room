@@ -11,12 +11,13 @@
 <p id="intro">금색 선재의 끝에 드릴로 구멍을 내고, 콜릿으로 잡아 핀 한 개를 잘라 냅니다.</p>
 <nav class="variants" aria-label="D5 형식"><a id="cam-link" href="index.html" aria-current="page">캠식 FLEX SPEED</a><a id="cnc-link" href="index.html?variant=cnc">제조사 표준 CNC</a></nav>
 <a class="practice-link" id="practice-link" href="index.html?mode=practice">공구 탈부착 실습 열기 →</a>
-<a class="practice-link" id="studio-link" href="?view=studio">정면 드릴 3D 관찰실 열기 →</a>
+<a class="practice-link" id="studio-link" href="?view=studio">D5 다중 시점 시뮬레이션 →</a>
+<a class="practice-link" id="drill-link" href="?view=drill">정면 드릴 3D 관찰실 열기 →</a>
 <p class="variant-note" id="variant-note"></p></header>
 <main>
 <section class="d2-studio d5-drill" hidden aria-labelledby="drill-title">
 <div class="d2s-title"><div><span class="d2s-meta" data-variant></span><h2 id="drill-title">정면 드릴 관찰실</h2></div>
-<nav aria-label="관찰실 형식"><a href="?view=studio">캠식 터릿</a><a href="?view=studio&amp;variant=cnc">CNC 테이블</a><a data-exit href="index.html">전체 공정으로</a></nav></div>
+<nav aria-label="관찰실 형식"><a href="?view=drill">캠식 터릿</a><a href="?view=drill&amp;variant=cnc">CNC 테이블</a><a data-exit href="index.html">전체 공정으로</a></nav></div>
 <div class="d2s-toolbar"><div class="d2s-transport"><button type="button" data-play class="d2s-play">장면 재생</button>
 <label>관찰 시점 <select data-moment><option value="" disabled>진행 위치</option><option value="4">정렬 전</option><option value="5">축 정렬</option><option value="5.47">절삭 중</option><option value="5.61">최대 깊이</option><option value="6">후퇴 완료</option></select></label>
 <input type="range" min="4" max="6" step=".01" value="4" aria-label="정면 드릴 진행 위치"></div>
@@ -35,8 +36,8 @@
 <span class="key"><span>● 선재·핀</span><span>● 절삭 날</span><span>● 드릴 1</span></span></div>
 <div class="stage-nav" role="group" aria-label="가공 흐름 단계">
 <span id="camera-step"></span><button id="previous-stage" aria-label="이전 단계">‹ 이전</button><button id="next-stage" aria-label="다음 단계">다음 ›</button></div>
-<div class="detail-views" role="group" aria-label="가공부 확대 시점"><button type="button" data-detail="cut" aria-pressed="false">선재·회전 헤드</button><button type="button" data-detail="pickup" aria-pressed="false">정면 공구대</button><button type="button" data-bore aria-pressed="false">부시·콜릿 단면</button></div>
-<p class="bore-note" hidden>구리색 면은 잘라 본 금속이고, 가운데 금색은 소재입니다. 드래그로 시점을 돌려 소재가 어디까지 물렸는지 확인하세요.</p>
+<div class="detail-views" role="group" aria-label="가공부 확대 시점"><button type="button" data-detail="cut" aria-pressed="false">선재·회전 헤드</button><button type="button" data-detail="pickup" aria-pressed="false">정면 공구대</button><button type="button" data-detail="lever" aria-pressed="false">헤드 속 레버</button><button type="button" data-bore aria-pressed="false">부시·콜릿 단면</button></div>
+<p class="lever-note" hidden>헤드를 축 방향으로 잘라 본 모습입니다. 공구가 들어갈 때 원뿔 밀대가 앞으로 나와 롤러를 들어 올리고, 레버가 축핀을 중심으로 기울어 앞끝으로 공구대를 중심 쪽으로 밉니다. 헤드는 D2와 같은 모형이며(D2 부품표 49쪽 기준), 실제 레버는 앞면과 나란한 면에서 돌지만 여기서는 단면에 보이도록 연결 순서를 축 방향으로 펼쳐 그렸습니다.</p><p class="bore-note" hidden>구리색 면은 잘라 본 금속이고, 가운데 금색은 소재입니다. 드래그로 시점을 돌려 소재가 어디까지 물렸는지 확인하세요.</p>
 <div class="stage"><canvas id="view" tabindex="0" role="img" aria-label="D5 부품 모형. 방향키로 회전하고 더하기·빼기로 확대할 수 있습니다. 부품 선택 목록은 그림 아래에 있습니다."></canvas></div>
 <div class="camera-dock" role="group" aria-label="시점 조작">
 <button id="play" class="primary" aria-pressed="false">전체 흐름 재생</button>
@@ -82,7 +83,7 @@
 <footer><details><summary>자료와 실제 장비의 대응 범위</summary>
 <p>캠식 모델의 기준은 ESCO D5 FLEX SPEED입니다. 드릴 두 자리와 콜릿 한 자리를 가진 터릿, 이송 롤러와 회전 헤드의 기능을 반영했습니다. <a href="https://grasrl.it/wp-content/uploads/2019/08/D2-D5-A.pdf#page=3">ESCO FLEX SPEED 브로슈어 3~4쪽</a></p>
 <p>제조사 표준 D5 CNC는 2축 크로스 테이블에 드릴 주축 두 개, 나사 가공 주축 한 개, 카운터 콜릿을 싣습니다. 이 예제는 정면 가공에 집중합니다. 후면 가공 장치와 D5 ULTRA·TWIN은 별도 구성입니다. <a href="https://escomatic.ch/pdf/d2d5_cnc_2020-e.pdf#page=2">ESCO D2/D5 CNC 2020 브로슈어 2쪽</a></p>
-<p>리슨트 영문 카탈로그 PDF 14쪽에는 비회전 소재, 회전 공구, 절단 시 콜릿의 역할과 자체 CNC 개조가 소개됩니다. 현장 D5의 연식·장착 장치·개조 범위는 해당 호기에서 확인해야 합니다. 화면의 형상·시간·공구 순서는 학습용이며, 형식 전환은 제조사 두 모델을 비교합니다.</p>
+<p>리슨트 영문 카탈로그 PDF 14쪽에는 비회전 소재, 회전 공구, 절단 시 콜릿의 역할과 자체 CNC 개조가 소개됩니다. 현장 D5의 연식·장착 장치·개조 범위는 해당 호기에서 확인해야 합니다. 화면의 형상·시간·공구 순서는 학습용이며, 형식 전환은 제조사 두 모델을 비교합니다.</p><p>회전 헤드·공구대·덮개·헤드 속 레버·가이드 부시·이송 기어 박스는 D2와 같은 모형입니다. ESCO가 D2와 D5를 같은 구성으로 소개하는 점을 근거로 로컬 D2 부품표 도면(PDF 4·17~19·27·49·50쪽)의 형상을 그대로 썼으며, D5 부품표로는 확인하지 않았습니다. 자동 시연의 핀은 D2와 같은 축 방향 형상(깎이지 않은 머리, 깎인 몸통, 절단 목)에 머리 끝면의 막힌 구멍을 더한 예제이고, 시연의 콜릿 4조각은 학습 모형입니다. ‘D5 다중 시점 시뮬레이션’은 전체 9단계를, ‘정면 드릴 관찰실’은 드릴 정렬과 구멍 가공을 자세히 보여 줍니다.</p>
 </details></footer>
 <script src="../machine-shapes.js"></script><script src="../esco-detail.js"></script><script src="../d2/cycle.js"></script><script src="../d2/depth-surface.js"></script>
 <script src="front.js"></script><script src="diagrams.js"></script><script src="practice-state.js"></script><script src="practice-motion.js"></script><script type="module" src="../practice-panel.js"></script><script src="practice.js"></script><script type="module" src="../d2/model.js"></script>

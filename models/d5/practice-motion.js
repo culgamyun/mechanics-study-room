@@ -36,7 +36,7 @@
       mount=p<.5?previous.mount:next.mount;
       lift=p<.5?ease(p*2):1-ease((p-.5)*2);
     }
-    const common=D2Cycle.at(t);
+    const common=D2Cycle.at(t,study.stockRadii);
     return {...common,cutting:cutting || (kind==='feed' && common.cutting),shape,mount,
       bore:Math.max(shape.small,shape.large),travel,spindleAngle:spin,spinSlot:active,
       cos:Math.cos(angle),sin:Math.sin(angle),slide:-(oldZ+(newZ-oldZ)*u),lift,liftSlot:action?.slot};

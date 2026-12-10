@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Step 0 3D 설명</title>
+  <link rel="stylesheet" href="study.css">
+  <script type="module" src="scene.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Step 0 3D 설명</h1>
+      <p id="study-guide"></p>
+    </header>
+    <div class="stage">
+      <div id="view" class="viewport" role="group" tabindex="0" aria-label="3D 시점. 방향키로 회전하고 더하기, 빼기 키로 확대하거나 축소합니다.">
+        <canvas id="model" role="img" aria-label="단원 3D 모형"></canvas>
+      </div>
+      <div class="tools" aria-label="모델 조작" role="group">
+        <button type="button" id="play" aria-pressed="false">동작 재생</button>
+        <button type="button" id="explode" aria-pressed="false" hidden>간격 벌리기</button>
+        <button type="button" id="mount-context" aria-pressed="false" hidden>축·하중 표시</button>
+        <button type="button" id="isolate" aria-pressed="false" disabled>부품만 보기</button>
+      </div>
+      <div class="camera" aria-label="시점 조작" role="group">
+        <button type="button" id="reset">기본 시점</button>
+        <button type="button" id="side">옆에서</button>
+        <button type="button" id="top">위에서</button>
+        <button type="button" id="zoom-out" aria-label="축소">−</button>
+        <button type="button" id="zoom-in" aria-label="확대">+</button>
+      </div>
+      <div class="motion" id="motion" hidden>
+        <label id="motion-label" for="motion-value">동작 위치</label>
+        <input id="motion-value" type="range" step="1">
+        <span id="motion-readout"></span>
+      </div>
+    </div>
+    <div class="inspect">
+      <div class="parts" role="group" aria-label="부품 선택" id="parts"></div>
+      <div class="detail" role="status" aria-atomic="true">
+        <h2 id="part-title">부품을 골라 보세요</h2>
+        <p id="part-detail">모형이나 목록에서 부품을 선택하면 설명을 볼 수 있습니다.</p>
+      </div>
+    </div>
+    <p class="note"></p>
+    <p id="model-error" hidden>3D를 표시할 수 없습니다. 단원의 그림과 원리 도식에서 같은 부품을 확인할 수 있습니다.</p>
+    <noscript><p>3D 조작에는 JavaScript가 필요합니다. 단원의 그림과 원리 도식에서 부품을 확인할 수 있습니다.</p></noscript>
+  </main>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../d2/explorer.css"><link rel="stylesheet" href="../practice.css"><link rel="stylesheet" href="swiss.css">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../d2/explorer.css"><link rel="stylesheet" href="../practice.css"><link rel="stylesheet" href="../d2/studio.css"><link rel="stylesheet" href="swiss.css">
 <title>스위스형 CNC 공구 실습 · Machine Explorer</title>
 </head>
 <body>
@@ -12,6 +12,7 @@
 <p>봉재에 홈을 낸 뒤 핀을 반대편 주축으로 넘겨 보세요. 방금 잘린 면에 드릴이 닿는 과정을 볼 수 있습니다.</p>
 <nav class="d2-variants" aria-label="기종 선택"><a id="star" href="?model=star">STAR SR-10J type C</a><a id="deco" href="?model=deco">Tornos DECO 10a</a></nav>
 <p id="machine-note"></p>
+<a class="practice-link" id="studio-link" href="?view=studio&amp;model=deco">다중 시점 시뮬레이션 →</a>
 </header>
 <main>
 <section class="workstation" aria-label="가공 실습">
@@ -26,7 +27,7 @@
 </section>
 </main>
 <footer><details><summary>기종과 모델의 근거</summary>
-<p id="scope"></p><p>날의 위치, 가공 시간, 이동 거리와 받이는 핀의 양쪽 끝이 보이도록 단순화했습니다. 버튼은 가상 핀의 가공 단계를 나누어 보여줍니다. 현장 호기별 공구 배치와 옵션은 확인이 필요합니다.</p>
+<p id="scope"></p><p>날의 위치, 가공 시간, 이동 거리와 받이는 핀의 양쪽 끝이 보이도록 단순화했습니다. 버튼은 가상 핀의 가공 단계를 나누어 보여줍니다. 현장 호기별 공구 배치와 옵션은 확인이 필요합니다.</p><p>‘다중 시점 시뮬레이션’은 같은 형상과 실습 동작을 하나의 시간축으로 이은 학습 모형입니다. 전체 설비, 앞쪽 절반을 잘라 본 공정 확대, 핀 단면이 같은 순간을 보여 줍니다. 절단과 인계를 두 단계로 나눠 보여 주며, 실제 기계의 가공 순서·시간은 재현하지 않습니다.</p>
 <p><a id="source" target="_blank" rel="noreferrer">제조사 자료</a></p></details></footer>
 <script src="../machine-shapes.js"></script><script src="../d2/depth-surface.js"></script><script type="module" src="../practice-panel.js"></script><script type="module" src="practice.js"></script>
 </body></html>

@@ -2,7 +2,8 @@ import {machines,slots,phaseNames,shapeName,practiceApi} from './practice-state.
 import {pose,profile,pin,cavity} from './motion.js';
 import {createScene} from './scene.js';
 
-const model=new URLSearchParams(location.search).get('model')==='deco'?'deco':'star';
+const params=new URLSearchParams(location.search);
+const model=params.get('model')==='deco'?'deco':'star';
 const machine=machines[model];
 const el=id=>document.getElementById(id);
 const api=practiceApi(machine);
@@ -14,6 +15,7 @@ el('scope').textContent=model==='star'
   ? 'STAR 10JC는 제조사의 SR-10J type C 표기를 기준으로 했습니다. 6자리 선삭 공구대와 별도의 4자리 배면 유닛 중 이 핀에 쓰는 세 공구를 조작합니다.'
   : 'DECO 10a의 부주축을 갖춘 구성을 기준으로 했습니다. 독립된 두 크로스 슬라이드와 부주축의 역할을 보며, 실습에서는 한 번에 한 동작씩 진행합니다.';
 el('source').href=machine.url;el('source').textContent=machine.source;
+el('studio-link').href='?view=studio&model='+model;
 
 function pinDiagram(shape) {
   const y=50,scale=92,at=x=>20+175*(x-pin.start)/(pin.end-pin.start);
@@ -51,6 +53,9 @@ function completedText(action,old,slot) {
     case 'eject': return '받이로 핀을 배출했습니다. 비교함에서 홈과 뒷면 구멍을 확인하세요.';
   }
 }
+// The practice panel and its 2D canvas; the multi-view studio replaces them when ?view=studio is open.
+function startPractice(){
+document.body.classList.remove('studio-open');
 const study={cnc:true,stationIds:slots,practiceMotion:{pose}};
 const view=createScene(el('view'),model==='star',id=>study.onPartPicked?.(id));
 globalThis.mountPracticePanel(view,study,api,{
@@ -63,3 +68,12 @@ globalThis.mountPracticePanel(view,study,api,{
   focusForAction:(kind,id)=>({feed:'main',work:'groove',grip:'sub',cut:'blade',back:'drill',eject:'product',fit:id,remove:id})[kind],
   phaseText:state=>phaseNames[state.phase],hint,completedText,pinDiagram
 });
+}
+if(params.get('view')==='studio'){
+  document.body.classList.add('studio-open');
+  const fallback=()=>{
+    el('studio-link').textContent='3D 다중 화면을 열 수 없어 공구 실습을 표시합니다.';
+    startPractice();
+  };
+  import('./studio.js').then(m=>{if(!m.mountStudio({model,machine,onFail:fallback}))fallback();}).catch(fallback);
+}else startPractice();

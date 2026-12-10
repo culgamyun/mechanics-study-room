@@ -4,11 +4,12 @@
   if(params.get('mode')!=='practice')return;
   const api=globalThis.D2PracticeState;
   const cnc=params.get('variant')==='cnc';
-  const start=1.32,end=2.77,center=1.72, radius=.13, grooveDepth=.058;
+  const {r0:radius,wireSides:segments,inletEnd:inlet}=D2Cycle.geo;
+  const start=1.32,end=2.77,center=1.72,grooveDepth=.45*radius;
   const partingX=1.285, bladeWidth=.07, jawMouth=2.70, jawLength=.27;
   const stockFace=start-bladeWidth, pitch=end-stockFace, pinLength=end-start;
   // The release stroke starts the next feed. The rest is advanced by the next feed action.
-  const releaseStroke=.85, inlet=-3.54, outlet=4.46, trayStart=4.66, trayDrop=.59;
+  const releaseStroke=.85, outlet=4.46, trayStart=4.66, trayDrop=4-radius-3.28;
   const widths={narrow:.11,wide:.30};
   const clamp=n=>Math.min(1,Math.max(0,n));
   const ease=n=>{const t=clamp(n);return t*t*(3-2*t);};
@@ -25,7 +26,6 @@
     return radius-grooveDepth*Math.max(narrow,wide);
   }
   function buildWire(mesh,color){
-    const segments=32;
     function shell(name,levels,sampleIndex){
       const vertices=[],faces=[],marks=[];
       for(const [x,r] of levels)for(let i=0;i<segments;i++){

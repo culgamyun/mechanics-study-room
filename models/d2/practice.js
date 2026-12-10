@@ -31,7 +31,7 @@
   function completedText(action,old,slot){
     switch(action.kind){
       case 'fit':return api.tools[action.tool]+' 장착 완료. '+api.labels[slot]+'를 확인하세요.';
-      case 'remove':return api.tools[old.mount[slot]]+' 분리 완료. '+(slot==='counter'?'초록색 몸체는 그대로 남습니다.':'회전 헤드에 홀더가 남습니다.');
+      case 'remove':return api.tools[old.mount[slot]]+' 분리 완료. '+(slot==='counter'?'콜릿 홀더와 받침부는 그대로 남습니다.':'회전 헤드에 홀더가 남습니다.');
       case 'feed':return '선재가 가공 위치까지 나왔습니다. 홈 가공을 누르면 주황색 날이 선재 둘레를 깎습니다.';
       case 'work':return old.shape.wide&&old.mount.groove==='narrow'?'좁은 날이 기존 홈 안을 지나갔습니다. 이미 깎은 넓은 홈은 그대로입니다.':'홈 가공을 마쳤습니다. 주황색 날이 물러나도 핀에 깎인 자리가 남습니다.';
       case 'grip':return old.phase==='held'?'콜릿이 풀렸습니다. 다시 공구를 교환하거나 홈을 가공할 수 있습니다.':'콜릿이 핀 끝을 잡았습니다. 이제 보라색 절단 날을 사용할 수 있습니다.';

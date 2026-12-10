@@ -59,7 +59,13 @@
     const x=151+s.shift*61, y=105+s.drop*61;
     const tip=x+s.advance*101.5, radius=s.radius*86;
     const profile=study.boreProfile(s),depth=profile.depth*70,boreRadius=profile.radius*86;
-    const outer='M'+x+' '+(y-radius)+'H'+tip+'V'+(y+radius)+'H'+x+'Z';
+    let outer='M'+x+' '+(y-radius)+'H'+tip+'V'+(y+radius)+'H'+x+'Z';
+    if(study.profilePin&&tip>x+1){
+      // Same axial profile as the 3D pin: the head keeps its diameter, the turned body behind it is thinner.
+      const bar=globalThis.D2Cycle,edge=[];
+      for(let i=0;i<=40;i++){const px=x+(tip-x)*i/40,mu=bar.frontMu-(tip-px)/70;edge.push([px,bar.radius(mu,s)*86]);}
+      outer='M'+edge.map(([px,r])=>px.toFixed(1)+' '+(y-r).toFixed(1)).join('L')+'L'+edge.slice().reverse().map(([px,r])=>px.toFixed(1)+' '+(y+r).toFixed(1)).join('L')+'Z';
+    }
     const shoulder=tip-(study.drill.face-profile.shoulder)*70;
     const hole='M'+tip+' '+(y-boreRadius)+'H'+shoulder+'L'+(tip-depth)+' '+y+'L'+shoulder+' '+(y+boreRadius)+'H'+tip+'Z';
     el('finished-pin').setAttribute('d',s.advance>0?outer+' '+hole:'');
